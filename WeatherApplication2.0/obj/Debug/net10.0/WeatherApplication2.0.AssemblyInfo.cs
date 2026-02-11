@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WeatherApplication2.0")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c242c3c76c92d7ba8964e48781a1133a36e48c34")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7a5b07b2f861886151ae2a16e47a02a88eb52fef")]
 [assembly: System.Reflection.AssemblyProductAttribute("WeatherApplication2.0")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WeatherApplication2.0")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
