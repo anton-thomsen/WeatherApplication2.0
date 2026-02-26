@@ -36,16 +36,16 @@ do
                 // This code let's the user sort by hottest or coldest.
                 if (sortInput == "h" || sortInput == "hottest")
                 { 
-                    sortedCities = db.Cities.OrderByDescending(c => c.Temp).ToList();
+                    sortedCities = db.cities.OrderByDescending(c => c.Temp).ToList();
                 }
                 else if (sortInput == "c" || sortInput == "coldest")
                 {
-                    sortedCities = db.Cities.OrderBy(c => c.Temp).ToList();
+                    sortedCities = db.cities.OrderBy(c => c.Temp).ToList();
                 }
                 else
                 {
                     Console.WriteLine($"Failed to sort by {sortInput}");
-                    sortedCities = db.Cities.ToList();
+                    sortedCities = db.cities.ToList();
                 }
                     
                 // This checks if there are any Cities in the Database
@@ -98,7 +98,7 @@ do
                         Thread.Sleep(3000);
 
                         // This puts the data we got in a db object
-                        var dbCity = new CityWeatherEntity()
+                        var newCity = new CityWeatherEntity()
                         {
                             Name = weatherData.Name,
                             Temp = weatherData.Main.Temp,
@@ -110,7 +110,7 @@ do
                         {
                             db.Database.EnsureCreated();
 
-                            db.Cities.Add(dbCity);
+                            db.cities.Add(newCity);
                             db.SaveChanges();
                         }
                         Console.WriteLine("Successfully saved to Database!");
@@ -135,7 +135,7 @@ do
                 // This shows the Cities and their ID number.
                 // I choose this because I tried doing names first but there would be a problem when writing Boras instead of Borås.
                 Console.WriteLine("Your saved Cities:");
-                var allCities = db.Cities.ToList();
+                var allCities = db.cities.ToList();
                 foreach (var c in allCities)
                 {
                     Console.WriteLine($"[{c.Id}], {c.Name}");
@@ -147,12 +147,12 @@ do
                 if (int.TryParse(inputId, out int idToRemove))
                 {
                     // The FirstOrDefault either returns the City or returns null if the City isn't found in the Database.
-                    var cityToDelete = db.Cities.FirstOrDefault(c => c.Id == idToRemove);
+                    var cityToDelete = db.cities.FirstOrDefault(c => c.Id == idToRemove);
 
                     // This deletes the City
                     if (cityToDelete != null)
                     {
-                        db.Cities.Remove(cityToDelete);
+                        db.cities.Remove(cityToDelete);
                         db.SaveChanges();
                         Console.WriteLine("Successfully removed city from database!");
                     }
@@ -241,7 +241,7 @@ public class CityWeatherEntity
 // Database context, This data makes the connection between our code and the database.
 public class WeatherContext : DbContext
 {
-    public DbSet<CityWeatherEntity> Cities { get; set; }
+    public DbSet<CityWeatherEntity> cities { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
